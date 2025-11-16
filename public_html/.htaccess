@@ -1,0 +1,9 @@
+RewriteEngine On
+
+# Все запросы перенаправляем в Django через FastCGI
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ /cgi-bin/django-wrapper.fcgi/$1 [QSA,L]
+
+AddHandler fcgid-script .fcgi
+Options +ExecCGI
